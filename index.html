@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pit Pros Cafe | Experience Great Food</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #e9a443;
+  --dark: #100e0b;
+  --cream: #f5ead8;
+}
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  animation: appear .6s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* WELCOME PAGE */
+
+#welcome {
+  min-height: 100vh;
+  display: none;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px 20px;
+  background:
+    linear-gradient(90deg,
+    rgba(10,8,6,.88),
+    rgba(10,8,6,.42)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600")
+    center/cover no-repeat;
+}
+
+#welcome.active {
+  display: flex;
+}
+
+.welcome-content {
+  max-width: 700px;
+}
+
+.brand {
+  color: var(--gold);
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 7px;
+  margin-bottom: 35px;
+}
+
+.welcome-content .tag {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.welcome-content h1 {
+  font-size: clamp(48px, 10vw, 95px);
+  line-height: 1.05;
+  font-family: Georgia, serif;
+  margin-bottom: 25px;
+}
+
+.welcome-content h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.welcome-content p {
+  color: #ddd0c0;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.gold-btn {
+  padding: 17px 32px;
+  background: var(--gold);
+  border: none;
+  color: #17110a;
+  font-weight: bold;
+  letter-spacing: 2px;
+  border-radius: 3px;
+  transition: .3s;
+}
+
+.gold-btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.welcome-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  color: #b4a795;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* NAVIGATION */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  background: #17130f;
+  border-bottom: 1px solid #382719;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.nav-logo {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.nav button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 10px 16px;
+  border-radius: 3px;
+}
+
+/* MENU PAGE */
+
+.page-heading {
+  padding: 65px 20px 35px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.page-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 7vw, 55px);
+  margin-bottom: 15px;
+}
+
+.page-heading h2 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.page-heading p {
+  color: #a99d8d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 15px 35px;
+}
+
+.category {
+  border: 1px solid #69502f;
+  background: transparent;
+  color: #ddd;
+  padding: 12px 18px;
+  border-radius: 30px;
+}
+
+.category.selected {
+  background: var(--gold);
+  color: #17110a;
+  border-color: var(--gold);
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+  max-width: 1100px;
+  padding: 0 25px 60px;
+  margin: auto;
+}
+
+.food-card {
+  background: #201a14;
+  border: 1px solid #332719;
+  border-radius: 9px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.food-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+}
+
+.food-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.food-info {
+  padding: 19px;
+}
+
+.food-info h3 {
+  color: var(--gold);
+  margin-bottom: 9px;
+  font-family: Georgia, serif;
+}
+
+.food-info p {
+  color: #b8aa99;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.food-info button {
+  margin-top: 15px;
+  background: transparent;
+  color: var(--gold);
+  border: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* FOOD GALLERY */
+
+.gallery-intro {
+  text-align: center;
+  padding: 60px 20px 30px;
+}
+
+.gallery-intro h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 7vw, 55px);
+  margin-bottom: 15px;
+}
+
+.gallery-intro h2 span {
+  color: var(--gold);
+}
+
+.gallery-intro p {
+  color: #b5a99a;
+  line-height: 1.7;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  height: 260px;
+  background: #241b13;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-label {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 25px 15px 15px;
+  background: linear-gradient(transparent,rgba(0,0,0,.9));
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+/* ABOUT PAGE */
+
+.about-section {
+  padding: 80px 8%;
+  text-align: center;
+  max-width: 850px;
+  margin: auto;
+}
+
+.about-section h2 {
+  font-family: Georgia, serif;
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.about-section h2 span {
+  color: var(--gold);
+}
+
+.about-section p {
+  color: #b8aa99;
+  line-height: 2;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 35px 15px;
+  border-top: 1px solid #352619;
+  color: #8e8171;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.footer strong {
+  color: var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+  .food-grid {
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+    padding: 0 12px 40px;
+  }
+
+  .food-card img {
+    height: 140px;
+  }
+
+  .food-info {
+    padding: 12px;
+  }
+
+  .food-info h3 {
+    font-size: 15px;
+  }
+
+  .food-info p {
+    font-size: 11px;
+  }
+
+  .gallery-grid {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .gallery-item {
+    height: 180px;
+  }
+
+  .nav {
+    padding: 16px 4%;
+  }
+
+  .nav-logo {
+    font-size: 17px;
+  }
+}
+
+@media(max-width: 380px) {
+  .food-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: WELCOME -->
+
+<section class="screen active" id="welcome">
+
+  <div class="welcome-content">
+
+    <div class="brand">PIT PROS CAFE</div>
+
+    <div class="tag">A WORLD OF FLAVOUR</div>
+
+    <h1>
+      Taste The<br>
+      <span>Good Life.</span>
+    </h1>
+
+    <p>
+      Welcome to Pit Pros Cafe.<br>
+      Where great food meets unforgettable moments.
+      Your experience starts here.
+    </p>
+
+    <button class="gold-btn" onclick="showPage('menu')">
+      ENTER THE EXPERIENCE →
+    </button>
+
+  </div>
+
+  <div class="welcome-bottom">
+    GOOD FOOD • GREAT MOMENTS • PIT PROS
+  </div>
+
+</section>
+
+
+<!-- PAGE 2: MENU -->
+
+<section class="screen" id="menu">
+
+  <nav class="nav">
+    <div class="nav-logo">PIT PROS.</div>
+    <button onclick="showPage('welcome')">← Home</button>
+  </nav>
+
+  <div class="page-heading">
+    <div class="eyebrow">EXPLORE OUR KITCHEN</div>
+    <h2>Discover Our <span>Menu</span></h2>
+    <p>
+      Explore our selection of delicious favourites.
+      Find something you love.
+    </p>
+  </div>
+
+  <div class="categories">
+    <button class="category selected" onclick="filterFood('all',this)">All</button>
+    <button class="category" onclick="filterFood('meals',this)">Meals</button>
+    <button class="category" onclick="filterFood('snacks',this)">Snacks</button>
+    <button class="category" onclick="filterFood('drinks',this)">Drinks</button>
+  </div>
+
+  <div class="food-grid">
+
+    <div class="food-card" data-category="meals">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58bd?w=700" alt="Burger">
+      <div class="food-info">
+        <h3>Classic Burger</h3>
+        <p>A delicious burger for a satisfying meal.</p>
+        <button onclick="showPage('gallery')">VIEW FOOD →</button>
+      </div>
+    </div>
+
+    <div class="food-card" data-category="meals">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700" alt="Pizza">
+      <div class="food-info">
+        <h3>Fresh Pizza</h3>
+        <p>A tasty favourite made for sharing.</p>
+        <button onclick="showPage('gallery')">VIEW FOOD →</button>
+      </div>
+    </div>
+
+    <div class="food-card" data-category="meals">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700" alt="Grilled food">
+      <div class="food-info">
+        <h3>Grilled Specials</h3>
+        <p>Enjoy a delicious grilled food selection.</p>
+        <button onclick="showPage('gallery')">VIEW FOOD →</button>
+      </div>
+    </div>
+
+    <div class="food-card" data-category="snacks">
+      <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700" alt="Fries">
+      <div class="food-info">
+        <h3>Crispy Fries</h3>
+        <p>A tasty snack for any occasion.</p>
+        <button onclick="showPage('gallery')">VIEW FOOD →</button>
+      </div>
+    </div>
+
+    <div class="food-card" data-category="snacks">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700" alt="Pizza slice">
+      <div class="food-info">
+        <h3>Pizza Bites</h3>
+        <p>Enjoy a little something delicious.</p>
+        <button onclick="showPage('gallery')">VIEW FOOD →</button>
+      </div>
+    </div>
+
+    <div class="food-card" data-category="drinks">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700" alt="Drinks">
+      <div class="food-info">
+        <h3>Refreshing Drinks</h3>
+        <p>Refresh yourself with a cool drink.</p>
+        <button onclick="showPage('gallery')">VIEW FOOD →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="about-section">
+    <button class="gold-btn" onclick="showPage('gallery')">
+      SEE OUR FOOD GALLERY →
+    </button>
+  </div>
+
+  <div class="footer">
+    <strong>PIT PROS CAFE</strong><br>
+    Good food. Great moments.
+  </div>
+
+</section>
+
+
+<!-- PAGE 3: PHOTO GALLERY -->
+
+<section class="screen" id="gallery">
+
+  <nav class="nav">
+    <div class="nav-logo">PIT PROS.</div>
+    <button onclick="showPage('menu')">← Back to Menu</button>
+  </nav>
+
+  <div class="gallery-intro">
+    <div class="eyebrow">A FEAST FOR YOUR EYES</div>
+    <h2>Food In <span>Focus.</span></h2>
+    <p>
+      Take a closer look at delicious food photography.
+      Discover your next favourite.
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58bd?w=800" alt="Burger">
+      <div class="gallery-label">Burger Selection</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800" alt="Pizza">
+      <div class="gallery-label">Fresh Pizza</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800" alt="Grilled meal">
+      <div class="gallery-label">Grilled Specials</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800" alt="Fries">
+      <div class="gallery-label">Crispy Snacks</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800" alt="Drinks">
+      <div class="gallery-label">Cool Refreshments</div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Restaurant">
+      <div class="gallery-label">Our Atmosphere</div>
+    </div>
+
+  </div>
+
+  <div class="about-section">
+    <div class="eyebrow">THE PIT PROS EXPERIENCE</div>
+    <h2>Good Food.<br><span>Beautiful Moments.</span></h2>
+    <p>
+      Thank you for exploring Pit Pros Cafe.
+      We look forward to welcoming you.
+    </p>
+    <br><br>
+    <button class="gold-btn" onclick="showPage('menu')">
+      EXPLORE MENU AGAIN →
+    </button>
+  </div>
+
+  <div class="footer">
+    <strong>PIT PROS CAFE</strong><br>
+    © 2026 All rights reserved.
+  </div>
+
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+
+  document.querySelectorAll('.screen').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const selectedPage = document.getElementById(pageId);
+
+  selectedPage.classList.add('active');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+// FOOD CATEGORY FILTER
+
+function filterFood(category, button) {
+
+  document.querySelectorAll('.category').forEach(btn => {
+    btn.classList.remove('selected');
+  });
+
+  button.classList.add('selected');
+
+  document.querySelectorAll('.food-card').forEach(card => {
+
+    if (
+      category === 'all' ||
+      card.dataset.category === category
+    ) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
